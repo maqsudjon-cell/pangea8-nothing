@@ -903,217 +903,106 @@ setLesson(state.lesson, true);
 const initialView = new URLSearchParams(location.search).get('view');
 if (['words', 'cards', 'find', 'write', 'quiz'].includes(initialView)) switchView(initialView);
 
-function setupLiquidNavigation() {
+function setupTabBarMotion() {
   const nav = $('.main-nav');
   const mobileMedia = window.matchMedia('(max-width: 700px)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const buttons = [...nav.children].filter(child => child.classList?.contains('nav-item'));
-  const lens = document.createElement('div');
-  lens.className = 'liquid-lens';
-  lens.setAttribute('aria-hidden', 'true');
+  const selection = document.createElement('div');
+  const press = document.createElement('div');
+  selection.className = 'tab-active-glass';
+  press.className = 'tab-press-glass';
+  selection.setAttribute('aria-hidden', 'true');
+  press.setAttribute('aria-hidden', 'true');
+  nav.append(selection, press);
+  nav.classList.add('tab-motion-ready');
 
-  function makeClone(channel) {
-    const clone = document.createElement('div');
-    clone.className = `liquid-lens-clone ${channel}`;
-    buttons.forEach(button => {
-      const copy = button.cloneNode(true);
-      copy.tabIndex = -1;
-      copy.removeAttribute('data-view');
-      copy.removeAttribute('aria-current');
-      copy.setAttribute('aria-hidden', 'true');
-      clone.append(copy);
-    });
-    return clone;
-  }
-
-  const glass = document.createElement('div');
-  glass.className = 'liquid-lens-glass';
-  const mainClone = makeClone('is-main');
-  const cyanClone = makeClone('is-cyan');
-  const magentaClone = makeClone('is-magenta');
-  const rim = document.createElement('div');
-  rim.className = 'liquid-lens-rim';
-  const shine = document.createElement('div');
-  shine.className = 'liquid-lens-shine';
-  const clones = [mainClone, cyanClone, magentaClone];
-  lens.append(glass, mainClone, cyanClone, magentaClone, rim, shine);
-  nav.append(lens);
-  nav.classList.add('liquid-ready');
-
-  let currentX = 0;
-  let targetX = 0;
-  let velocity = 0;
-  let frame = 0;
-  let lastTime = 0;
-  let dragging = false;
-  let dragMoved = false;
-  let dragStartX = 0;
-  let activePointer = null;
-  let suppressClick = false;
+  let pressed = false;
+  let hideTimer;
+  let cleanupTimer;
 
   function activeButton() {
     return buttons.find(button => button.classList.contains('active')) || buttons[0];
   }
 
-  function syncActive() {
-    clones.forEach(clone => {
-      [...clone.children].forEach((button, index) => button.classList.toggle('active', buttons[index].classList.contains('active')));
-    });
-  }
-
-  function lensBounds() {
-    const half = (lens.offsetWidth || 138) / 2;
-    const min = Math.max(28, half - 8);
-    return { min, max: Math.max(min, nav.clientWidth - half + 8) };
-  }
-
-  function clampX(value) {
-    const { min, max } = lensBounds();
-    return Math.min(max, Math.max(min, value));
-  }
-
-  function buttonCenter(button) {
-    const navRect = nav.getBoundingClientRect();
-    const rect = button.getBoundingClientRect();
-    return rect.left - navRect.left + rect.width / 2;
-  }
-
-  function renderLens() {
-    if (!mobileMedia.matches) return;
-    const navWidth = nav.clientWidth;
-    const navHeight = nav.clientHeight;
-    const lensWidth = lens.offsetWidth || 138;
-    const lensHeight = lens.offsetHeight || 82;
-    const lensLeft = currentX - lensWidth / 2;
-    const stretch = Math.min(Math.abs(velocity) * .009, .13);
-    lens.style.transform = `translate3d(${lensLeft}px,-50%,0) scaleX(${1 + stretch}) scaleY(${1 - stretch * .45})`;
-    clones.forEach(clone => {
-      clone.style.width = `${navWidth}px`;
-      clone.style.height = `${navHeight}px`;
-      clone.style.left = `${-lensLeft}px`;
-      clone.style.top = `${(lensHeight - navHeight) / 2}px`;
-      clone.style.transformOrigin = `${currentX}px ${navHeight / 2}px`;
-    });
-  }
-
-  function animate(time) {
-    const deltaTime = Math.min(2, (time - lastTime) / 16.667 || 1);
-    lastTime = time;
-    const distance = targetX - currentX;
-    velocity += distance * .14 * deltaTime;
-    velocity *= Math.pow(.66, deltaTime);
-    currentX += velocity * deltaTime;
-    if (Math.abs(distance) < .08 && Math.abs(velocity) < .08) {
-      currentX = targetX;
-      velocity = 0;
-      frame = 0;
-      renderLens();
-      return;
-    }
-    renderLens();
-    frame = requestAnimationFrame(animate);
-  }
-
-  function startAnimation() {
-    if (reduceMotion.matches) {
-      currentX = targetX;
-      velocity = 0;
-      renderLens();
-      return;
-    }
-    if (!frame) {
-      lastTime = performance.now();
-      frame = requestAnimationFrame(animate);
-    }
-  }
-
-  function moveToButton(button, immediate = false) {
-    if (!button) return;
-    targetX = clampX(buttonCenter(button));
+  function moveSelection(button, immediate = false) {
+    if (!button || !mobileMedia.matches) return;
+    if (immediate || reduceMotion.matches) selection.style.transition = 'none';
+    selection.style.width = `${button.offsetWidth}px`;
+    selection.style.height = `${button.offsetHeight}px`;
+    selection.style.setProperty('--glass-x', `${button.offsetLeft}px`);
+    selection.style.setProperty('--glass-y', `${button.offsetTop}px`);
     if (immediate || reduceMotion.matches) {
-      currentX = targetX;
-      velocity = 0;
-      renderLens();
-    } else startAnimation();
-  }
-
-  function pointerPosition(event) {
-    const rect = nav.getBoundingClientRect();
-    return clampX(event.clientX - rect.left);
-  }
-
-  nav.addEventListener('click', event => {
-    if (suppressClick) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      suppressClick = false;
-      return;
+      void selection.offsetHeight;
+      selection.style.transition = '';
     }
-    const button = event.target.closest('.nav-item');
-    if (buttons.includes(button)) moveToButton(button);
-  }, true);
+  }
 
-  nav.addEventListener('focusin', event => {
-    if (mobileMedia.matches && buttons.includes(event.target)) moveToButton(event.target);
-  });
+  function showPress(button) {
+    if (!button || !mobileMedia.matches || reduceMotion.matches) return;
+    clearTimeout(hideTimer);
+    clearTimeout(cleanupTimer);
+    press.style.width = `${button.offsetWidth + 8}px`;
+    press.style.height = `${button.offsetHeight + 8}px`;
+    press.style.setProperty('--glass-x', `${button.offsetLeft - 4}px`);
+    press.style.setProperty('--glass-y', `${button.offsetTop - 4}px`);
+    press.classList.remove('is-visible', 'is-hiding');
+    void press.offsetWidth;
+    press.classList.add('is-visible');
+  }
+
+  function hidePress(delay = 120) {
+    clearTimeout(hideTimer);
+    clearTimeout(cleanupTimer);
+    hideTimer = setTimeout(() => {
+      press.classList.remove('is-visible');
+      press.classList.add('is-hiding');
+      cleanupTimer = setTimeout(() => press.classList.remove('is-hiding'), 280);
+    }, delay);
+  }
 
   nav.addEventListener('pointerdown', event => {
-    if (!mobileMedia.matches || event.button !== 0) return;
-    dragging = true;
-    dragMoved = false;
-    dragStartX = event.clientX;
-    activePointer = event.pointerId;
-    try { nav.setPointerCapture(event.pointerId); } catch {}
-    targetX = pointerPosition(event);
-    startAnimation();
+    const button = event.target.closest('.nav-item');
+    if (!mobileMedia.matches || event.button !== 0 || !buttons.includes(button)) return;
+    pressed = true;
+    buttons.forEach(item => item.classList.remove('is-pressing'));
+    button.classList.add('is-pressing');
+    moveSelection(button);
+    showPress(button);
   });
 
-  nav.addEventListener('pointermove', event => {
-    if (!dragging || event.pointerId !== activePointer) return;
-    if (Math.abs(event.clientX - dragStartX) > 5) dragMoved = true;
-    targetX = pointerPosition(event);
-    startAnimation();
-  });
-
-  function finishDrag(event, cancelled = false) {
-    if (!dragging || event.pointerId !== activePointer) return;
-    const position = pointerPosition(event);
-    dragging = false;
-    activePointer = null;
-    try { nav.releasePointerCapture(event.pointerId); } catch {}
-    if (cancelled) {
-      moveToButton(activeButton());
-      return;
-    }
-    const nearest = buttons.reduce((best, button) => Math.abs(buttonCenter(button) - position) < Math.abs(buttonCenter(best) - position) ? button : best, buttons[0]);
-    moveToButton(nearest);
-    if (dragMoved) {
-      suppressClick = true;
-      switchView(nearest.dataset.view);
-      if (navigator.vibrate) navigator.vibrate(8);
-      setTimeout(() => { suppressClick = false; }, 300);
-    }
+  function releasePress(immediate = false) {
+    if (!pressed) return;
+    pressed = false;
+    buttons.forEach(item => item.classList.remove('is-pressing'));
+    hidePress(immediate ? 0 : 140);
   }
 
-  nav.addEventListener('pointerup', event => finishDrag(event));
-  nav.addEventListener('pointercancel', event => finishDrag(event, true));
+  window.addEventListener('pointerup', () => releasePress());
+  window.addEventListener('pointercancel', () => releasePress(true));
+  nav.addEventListener('focusin', event => {
+    if (buttons.includes(event.target)) moveSelection(event.target);
+  });
   document.addEventListener('hanzi:viewchange', () => {
-    syncActive();
-    moveToButton(activeButton());
+    const button = activeButton();
+    moveSelection(button);
+    if (!pressed) {
+      showPress(button);
+      hidePress(260);
+    }
   });
 
   function resetPosition() {
-    if (!mobileMedia.matches || dragging) return;
-    syncActive();
-    moveToButton(activeButton(), true);
+    buttons.forEach(item => item.classList.remove('is-pressing'));
+    press.classList.remove('is-visible', 'is-hiding');
+    moveSelection(activeButton(), true);
   }
 
   if ('ResizeObserver' in window) new ResizeObserver(resetPosition).observe(nav);
   else window.addEventListener('resize', resetPosition);
   if (mobileMedia.addEventListener) mobileMedia.addEventListener('change', resetPosition);
   else mobileMedia.addListener(resetPosition);
-  syncActive();
-  moveToButton(activeButton(), true);
+  moveSelection(activeButton(), true);
 }
 
-setupLiquidNavigation();
+setupTabBarMotion();
