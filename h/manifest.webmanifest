@@ -1,0 +1,55 @@
+{
+  "id": "./",
+  "name": "Hanzi — HSK 1",
+  "short_name": "Hanzi",
+  "description": "Yangi HSK 1 kitobining 15 darsi: 330 so‘z, mnemonika, test, topish va hanzi yozish mashqlari.",
+  "lang": "uz",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#edf3fb",
+  "theme_color": "#edf3fb",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Yodlash",
+      "short_name": "Yodlash",
+      "url": "./?view=cards",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Topish o‘yini",
+      "short_name": "Topish",
+      "url": "./?view=find",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Hanzi yozish",
+      "short_name": "Yozish",
+      "url": "./?view=write",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

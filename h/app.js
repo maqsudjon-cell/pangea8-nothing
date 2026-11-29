@@ -633,7 +633,7 @@ function startWriting(mode) {
 
 $('#lesson-select').innerHTML = Object.entries(lessons).map(([id, lesson]) => `<option value="${id}">${id}-dars · ${lesson.title} (${words.filter(word => word.lesson === Number(id)).length})</option>`).join('');
 $('#lesson-select').addEventListener('change', event => setLesson(event.target.value));
-$('#reset-progress').addEventListener('click', () => {
+function resetProgress() {
   if (!window.confirm('Barcha darslardagi o‘rganilgan so‘zlar, test, Topish va yozish natijalari o‘chirilsinmi?')) return;
   state.learned.clear();
   state.written.clear();
@@ -647,7 +647,8 @@ $('#reset-progress').addEventListener('click', () => {
   setLesson(1);
   switchView('words');
   toast('Barcha natijalar tozalandi. Yangidan boshlashingiz mumkin.');
-});
+}
+$('#reset-progress').addEventListener('click', resetProgress);
 $('#word-grid').addEventListener('click', event => {
   const speakButton = event.target.closest('[data-speak]');
   const learnedButton = event.target.closest('[data-learned]');
@@ -785,8 +786,118 @@ document.addEventListener('keydown', event => {
   if (state.view === 'find' && event.key === 'Enter' && state.find?.answered) nextFind();
 });
 
+let deferredInstallPrompt = null;
+let offlineReady = false;
+const appDialog = $('#app-dialog');
+const standaloneMedia = window.matchMedia('(display-mode: standalone)');
+
+function isStandalone() {
+  return standaloneMedia.matches || window.navigator.standalone === true;
+}
+
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function updateConnection() {
+  const online = navigator.onLine;
+  $('#connection-label').textContent = online ? (offlineReady ? 'Offline tayyor' : 'Onlayn') : 'Offline rejim';
+  $('#connection-badge').classList.toggle('is-offline', !online);
+}
+
+function updateInstallUI() {
+  const standalone = isStandalone();
+  document.documentElement.classList.toggle('is-standalone', standalone);
+  $('#install-app').hidden = standalone;
+  $('#dialog-install').hidden = standalone || !deferredInstallPrompt;
+  $('#app-mode-label').textContent = standalone ? 'Ilova o‘rnatilgan' : 'O‘rnatiladigan ilova';
+  if (standalone) $('#install-help').textContent = 'Hanzi alohida ilova oynasida ishlamoqda. Darslaringiz va natijalaringiz shu qurilmada saqlanadi.';
+  else if (deferredInstallPrompt) $('#install-help').textContent = '“O‘rnatish” tugmasini bosing. Hanzi alohida ilova oynasida ochiladi va offline ishlaydi.';
+  else if (isIOS()) $('#install-help').textContent = 'Safari’da Ulashish tugmasini bosing, so‘ng “Bosh ekranga qo‘shish”ni tanlang.';
+  else $('#install-help').textContent = 'Brauzer menyusidan “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish”ni tanlang. Chrome va Edge’da manzil satridagi o‘rnatish belgisidan ham foydalanishingiz mumkin.';
+  $('#dialog-install').textContent = deferredInstallPrompt ? 'Ilovani o‘rnatish' : 'O‘rnatish yo‘riqnomasi';
+}
+
+function openAppDialog() {
+  updateInstallUI();
+  if (appDialog.open) return;
+  if (typeof appDialog.showModal === 'function') appDialog.showModal();
+  else appDialog.setAttribute('open', '');
+}
+
+function closeAppDialog() {
+  if (typeof appDialog.close === 'function' && appDialog.open) appDialog.close();
+  else appDialog.removeAttribute('open');
+}
+
+async function requestInstall() {
+  if (isStandalone()) {
+    toast('Hanzi allaqachon ilova sifatida o‘rnatilgan.');
+    return;
+  }
+  if (!deferredInstallPrompt) {
+    openAppDialog();
+    return;
+  }
+  const promptEvent = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  try {
+    await promptEvent.prompt();
+    const { outcome } = await promptEvent.userChoice;
+    toast(outcome === 'accepted' ? 'Hanzi bosh ekranga qo‘shilmoqda.' : 'O‘rnatish keyinroq ham amalga oshiriladi.');
+  } catch {
+    openAppDialog();
+  }
+  updateInstallUI();
+}
+
+$('#install-app').addEventListener('click', requestInstall);
+$('#dialog-install').addEventListener('click', requestInstall);
+$('#app-info').addEventListener('click', openAppDialog);
+$('#close-app-dialog').addEventListener('click', closeAppDialog);
+$('#app-reset').addEventListener('click', () => {
+  closeAppDialog();
+  resetProgress();
+});
+appDialog.addEventListener('click', event => {
+  if (event.target === appDialog) closeAppDialog();
+});
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  updateInstallUI();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  updateInstallUI();
+  toast('Hanzi ilovasi muvaffaqiyatli o‘rnatildi.');
+});
+window.addEventListener('online', updateConnection);
+window.addEventListener('offline', updateConnection);
+if (standaloneMedia.addEventListener) standaloneMedia.addEventListener('change', updateInstallUI);
+else standaloneMedia.addListener(updateInstallUI);
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register('./sw.js');
+      await navigator.serviceWorker.ready;
+      offlineReady = true;
+      updateConnection();
+    } catch {
+      offlineReady = false;
+      updateConnection();
+    }
+  });
+}
+
+updateConnection();
+updateInstallUI();
+
 const now = new Date();
 const weekdays = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
 const months = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
 $('#today').textContent = `${now.getDate()}-${months[now.getMonth()]}, ${weekdays[now.getDay()]}`;
 setLesson(state.lesson, true);
+const initialView = new URLSearchParams(location.search).get('view');
+if (['words', 'cards', 'find', 'write', 'quiz'].includes(initialView)) switchView(initialView);

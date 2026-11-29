@@ -7,8 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hanzi">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Hanzi">
+  <meta name="format-detection" content="telephone=no">
   <meta name="description" content="Yangi HSK 1 kitobining barcha 1–15-darslari: mnemonika, faol eslash, oraliqli takrorlash, hanzi yozish va adaptiv topish o‘yini.">
   <title>Hanzi — HSK 1, barcha 15 dars</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -50,7 +56,11 @@
     <main class="main-content">
       <header class="topbar">
         <div><p class="topbar-kicker">Yangi HSK 1 · <span id="topbar-lesson">1-dars</span></p><p class="topbar-date" id="today"></p></div>
-        <span class="offline-badge"><i></i> Internet kerak emas</span>
+        <div class="topbar-actions">
+          <span class="offline-badge" id="connection-badge"><i></i><span id="connection-label">Onlayn</span></span>
+          <button class="topbar-icon-button" id="install-app" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></button>
+          <button class="topbar-icon-button" id="app-info" aria-label="Ilova va manbalar" title="Ilova va manbalar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></button>
+        </div>
       </header>
 
       <section class="view active" id="view-words" aria-labelledby="words-title">
@@ -59,7 +69,7 @@
             <span class="lesson-label" id="lesson-label">1-DARS · TANISHUV</span>
             <h1 id="words-title">Salom deyishdan<br>boshlaymiz.</h1>
             <p id="lesson-description"></p>
-            <button class="primary-button" data-go="cards">Yodlashni boshlash <span aria-hidden="true">→</span></button>
+            <div class="hero-actions"><button class="primary-button" data-go="cards">Yodlashni boshlash <span aria-hidden="true">→</span></button><button class="secondary-button hero-quick-button" data-go="find">Topish</button><button class="secondary-button hero-quick-button" data-go="quiz">Test</button></div>
           </div>
           <div class="hero-character" aria-hidden="true"><span lang="zh" id="hero-character">你好</span><small id="hero-pinyin">nǐ hǎo · salom</small></div>
         </div>
@@ -130,6 +140,29 @@
       </section>
     </main>
   </div>
+  <dialog class="app-dialog" id="app-dialog" aria-labelledby="app-dialog-title">
+    <div class="app-dialog-handle" aria-hidden="true"></div>
+    <div class="dialog-header">
+      <img class="dialog-app-icon" src="icons/icon-192.png" width="54" height="54" alt="">
+      <div><h2 id="app-dialog-title">Hanzi</h2><p>HSK 1 · Web App</p></div>
+      <button class="topbar-icon-button" id="close-app-dialog" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="app-status-card"><span class="app-status-dot" aria-hidden="true"></span><div><strong id="app-mode-label">O‘rnatiladigan ilova</strong><p>15 dars · 330 so‘z · 250 belgi. Darslar va yozuvlar offline ishlashga tayyorlanadi.</p></div></div>
+    <section class="dialog-section">
+      <h3>Bosh ekranga o‘rnatish</h3>
+      <p id="install-help">Brauzeringiz ilovani o‘rnatish imkonini tekshirmoqda.</p>
+      <button class="primary-button" id="dialog-install">Ilovani o‘rnatish</button>
+    </section>
+    <section class="dialog-section">
+      <h3>Manbalar</h3>
+      <div class="source-row"><span>01</span><div><strong>新HSK教程1</strong><p>1–15-darslardagi New Words va Proper Nouns yozuvlari.</p></div></div>
+      <a class="source-row" href="https://github.com/chanind/hanzi-writer" target="_blank" rel="noopener"><span>02</span><div><strong>Hanzi Writer 3.5.0</strong><p>Chiziqlar tartibi, animatsiya va yozuvni tekshirish vositasi.</p></div><b aria-hidden="true">↗</b></a>
+      <a class="source-row" href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noopener"><span>03</span><div><strong>Hanzi Writer Data</strong><p>Hanzi belgilarining vektor va chiziq ma’lumotlari.</p></div><b aria-hidden="true">↗</b></a>
+      <a class="license-link" href="vendor/LICENSE.txt" target="_blank" rel="noopener">Hanzi Writer MIT litsenziyasi</a>
+    </section>
+    <p class="privacy-note">Natijalar faqat shu qurilmada saqlanadi. Yodlash hikoyalari mnemonika, ilmiy etimologiya emas.</p>
+    <div class="dialog-footer"><span>Hanzi Web App · 1.0.0</span><button id="app-reset">Natijalarni tozalash</button></div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="vendor/hanzi-writer.min.js"></script>
   <script src="data.js"></script>
