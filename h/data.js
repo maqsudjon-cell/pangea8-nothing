@@ -8,7 +8,12 @@ const lessons = {
   7: { title: 'Vaqt va kino', hanzi: '我晚上六点半下班', hero: '现在', headline: 'Vaqtingizni boshqaring.', description: 'Soat, dars, ish, uchrashuv va kinoga borish haqida aniq gapiring.' },
   8: { title: 'Joy va kasb', hanzi: '我爸爸也在医院工作', hero: '医院', headline: 'Joyni va kasbni ayting.', description: 'Buyumlarning joyi, uchrashuv manzili va shifokorlik kasbi haqida so‘zlaring.' },
   9: { title: 'Reja va bo‘sh vaqt', hanzi: '我明天上午在学校学习', hero: '学习', headline: 'Rejangizni ayting.', description: 'Joy, vaqt, o‘qish va bo‘sh vaqt rejalaringiz haqida gapiring.' },
-  10: { title: 'Narx va xarid', hanzi: '这儿的苹果真便宜！', hero: '便宜', headline: 'Narxni so‘rang va xarid qiling.', description: 'Pul, meva, kiyim va narxlar haqida do‘konda gaplashishni mashq qiling.' }
+  10: { title: 'Narx va xarid', hanzi: '这儿的苹果真便宜！', hero: '便宜', headline: 'Narxni so‘rang va xarid qiling.', description: 'Pul, meva, kiyim va narxlar haqida do‘konda gaplashishni mashq qiling.' },
+  11: { title: 'Universitet va kun tartibi', hanzi: '我读大学呢', hero: '大学', headline: 'Nima qilayotganingizni ayting.', description: 'Universitet, o‘qish, transport va kundalik harakatlar haqida gapiring.' },
+  12: { title: 'Ob-havo va salomatlik', hanzi: '昨天下雪了', hero: '天气', headline: 'Ob-havo va holingizni ayting.', description: 'Yomg‘ir, qor, kasallik va shifokor maslahatlari haqida so‘zlaring.' },
+  13: { title: 'Buyurtma va mehmondo‘stlik', hanzi: '请给我一杯茶', hero: '茶', headline: 'Iltimos qilib buyurtma bering.', description: 'Savol so‘rash, telefon qilish, kafeda buyurtma berish va mehmon kutishni mashq qiling.' },
+  14: { title: 'O‘tgan ishlar va maktab', hanzi: '我看了一个电影', hero: '汉字', headline: 'Qilgan ishlaringizni ayting.', description: 'Sayohat, kino, xitoy tili va maktab haqida o‘tgan voqealarni gapiring.' },
+  15: { title: 'Sayohat va uchrashuv', hanzi: '大兴机场见！', hero: '飞机', headline: 'Sayohatni rejalashtiring.', description: 'Shaharlar, samolyot, aeroport va uchrashuv vaqtini ayting.' }
 };
 
 const words = [
@@ -241,6 +246,128 @@ addWord(10, '女', 'nǚ', 'ayol; qiz', 'sifat', '女 — ayol', 'Do‘konning ay
 addWord(10, '男', 'nán', 'erkak', 'sifat', '男 = 田 + 力', 'Maydon 田 va kuch 力 tasvirini erkaklar kiyimlari bo‘limi bilan bog‘lang: 男.');
 addWord(10, '那儿', 'nàr', 'u yer; o‘sha yer', 'olmosh', '那 — u, o‘sha · 儿 — yer shaklidagi qo‘shimcha', 'Uzoqdagi joyni ko‘rsating: “U yer 那儿”. Bu yer 这儿 dan farq qiladi.');
 
+addWord(11, '时候', 'shíhou', 'vaqt; payt', 'ot', '时 — vaqt · 候 — holat, kutish', 'Qo‘lingizdagi soatga qarang: u qaysi payt 时候 ekanini ko‘rsatadi. “Qachon?” deb so‘raganda shu so‘zni eslang.');
+addWord(11, '饭店', 'fàndiàn', 'restoran', 'ot', '饭 — ovqat · 店 — do‘kon, bino', 'Ovqat 饭 tayyorlanadigan bino 店 oldida turibsiz. Eshik ochiladi va mazali taom hidi keladi — restoran.');
+addWord(11, '知道', 'zhīdao', 'bilmoq; bilib qolmoq', 'fe’l', '知 — bilmoq · 道 — yo‘l, usul', 'Savolning javobini bilib, yo‘lni 道 aniq ko‘rsatasiz: “Men bilaman 知道”.');
+addWord(11, '正在', 'zhèngzài', 'hozir ...moqda; davom ettirmoqda', 'ravish', '正 — aynan, to‘g‘ri · 在 — hozirgi holat', 'Soatning aynan shu lahzasini ko‘rsating: siz hozir kitob o‘qiyapsiz — 正在读书.');
+addWord(11, '找', 'zhǎo', 'qidirmoq; izlamoq', 'fe’l', '找 = 扌 + 戈', 'Qo‘lingiz 扌 bilan sumkangiz ichini tekshirib, yo‘qolgan kalitingizni qidiryapsiz 找.');
+addWord(11, '开车', 'kāichē', 'mashina haydamoq', 'fe’l', '开 — boshlamoq, harakatga keltirmoq · 车 — transport', 'Rulga qo‘l qo‘yib, mashinani 车 harakatga keltirasiz 开 — mashina haydaysiz.');
+addWord(11, '车', 'chē', 'transport vositasi; mashina', 'ot', '车 — g‘ildirakli transport obrazi', 'Ikki g‘ildirak va kuzov tasvirini ko‘ring. Mashina, avtobus yoki poyezd — barchasi 车.');
+addWord(11, '在', 'zài', '...moqda (harakat davomiyligini bildiradi)', 'ravish', '在 — shu damda, hozirgi holat', 'Fe’l oldiga 在 qo‘ying: 在看书 — hozir kitob o‘qiyapti. Harakat hali davom etmoqda.');
+addWord(11, '读', 'dú', 'o‘qimoq; o‘qishda tahsil olmoq', 'fe’l', '读 = 讠 + 卖', 'Universitet eshigida kitobni ochib o‘qiyapsiz. 读大学 — universitetda o‘qimoq.');
+addWord(11, '大学', 'dàxué', 'universitet', 'ot', '大 — katta · 学 — o‘qish, ta’lim', 'Katta 大 ta’lim maskani 学 darvozasidan kiring. Minglab talabalar o‘qiydigan joy — universitet.');
+addWord(11, '大学生', 'dàxuéshēng', 'universitet talabasi', 'ot', '大学 — universitet · 生 — o‘quvchi, inson', 'Universitetda 大学 o‘qiyotgan yoshni 生 ko‘ring: qo‘lida darslik, yelkasida sumka — talaba.');
+addWord(11, '学', 'xué', 'o‘rganmoq; o‘qimoq', 'fe’l', '学 = ⺍ + 冖 + 子', 'Tom 冖 ostidagi bola 子 har kuni yangi bilim o‘rganmoqda. Harakatning o‘zi — 学.');
+addWord(11, '医', 'yī', 'tibbiyot; meditsina', 'ot', '医 = 匚 + 矢', 'Shifokorning oq xalati va tibbiy chamadonini tasavvur qiling. U o‘qiyotgan fan — tibbiyot 医.');
+addWord(11, '弟弟', 'dìdi', 'uka (o‘zidan kichik o‘g‘il)', 'ot', '弟 — uka; takrorlash oila murojaatini bildiradi', 'O‘zingizdan kichik ukangiz ortingizdan yugurib keladi. Uni mehr bilan chaqirasiz: “Uka 弟弟”.');
+addWord(11, '起床', 'qǐchuáng', 'uyqudan turmoq; karavotdan turmoq', 'fe’l', '起 — ko‘tarilmoq · 床 — karavot', 'Ertalab budilnik jiringlaydi. Karavotdan 床 ko‘tarilib 起, yangi kunni boshlaysiz.');
+addWord(11, '睡觉', 'shuìjiào', 'uxlamoq', 'fe’l', '睡 — uyqu · 觉 — uyqu holati', 'Yostiqni bosh ostiga qo‘yib, chiroqni o‘chirasiz. Ko‘zlaringiz yumiladi — 睡觉.');
+addWord(11, '睡', 'shuì', 'uxlamoq', 'fe’l', '睡 = 目 + 垂', 'Ko‘z 目 qovoqlaringiz pastga 垂 tushadi. Uyqu og‘irlik qilib, siz uxlab qolasiz.');
+addWord(11, '那里', 'nàlǐ', 'u yer; o‘sha joy', 'olmosh', '那 — u, o‘sha · 里 — joy, ichki tomon', 'Uzoqdagi joyni barmoq bilan ko‘rsating: “U yer 那里”. Bu yer emas, o‘sha joy.');
+addWord(11, '哪里', 'nǎlǐ', 'qayer', 'olmosh', '哪 — qaysi · 里 — joy', 'Xaritada noma’lum joyni qidirib so‘raysiz: “Qayer 哪里?”');
+addWord(11, '昨天', 'zuótiān', 'kecha', 'ot', '昨 — o‘tgan · 天 — kun', 'Kalendar varag‘ini bir kun ortga ag‘daring. Kechagi 昨天 sana oldingizda turibdi.');
+addWord(11, '问', 'wèn', 'so‘ramoq', 'fe’l', '问 = 门 + 口', 'Eshik 门 oldida og‘iz 口 bilan savol berasiz. Bilmagan narsangizni so‘rang 问.');
+addWord(11, '对', 'duì', '-ga; -ga qaratib; tomon', 'predlog', '对 — qaratilgan, to‘g‘ri yo‘nalish', 'Suhbatdoshingiz tomon yuzlaning: “U menga 对 gapirdi”. Gap aynan kimga qaratilganini ko‘rsatadi.');
+addWord(11, '说', 'shuō', 'gapirmoq; aytmoq', 'fe’l', '说 = 讠 + 兑', 'So‘z 讠 belgisi yonidan ovoz chiqayotganini tasavvur qiling. Fikringizni ayting 说.');
+addWord(11, '要', 'yào', 'xohlamoq; niyat qilmoq', 'modal fe’l', '要 = 覀 + 女', 'Rejangizni qat’iy ayting: “Men bugun o‘qimoqchiman 要”. Xohish va niyat bir so‘zda.');
+addWord(11, '小朋友', 'xiǎopéngyǒu', 'bola; yosh bola', 'ot', '小 — kichik · 朋友 — do‘st', 'Kichik 小 do‘stingiz 朋友 sizga qo‘l silkitadi. Bolaga mehr bilan 小朋友 deb murojaat qiling.');
+
+addWord(12, '天气', 'tiānqì', 'ob-havo', 'ot', '天 — osmon, kun · 气 — havo', 'Osmon 天 va havo 气 holatini birga ko‘ring: quyoshlimi, yomg‘irmi — bu ob-havo.');
+addWord(12, '这里', 'zhèlǐ', 'bu yer', 'olmosh', '这 — bu · 里 — joy', 'Hozir turgan joyingizni ko‘rsating: “Bu yer 这里”. Uzoqdagi 那里 bilan solishtiring.');
+addWord(12, '天', 'tiān', 'ob-havo; kun', 'ot', '天 — osmon, kun', 'Derazadan osmonga 天 qarang: havo qanday? Bugungi 天 ob-havoni bildiradi.');
+addWord(12, '下雨', 'xià yǔ', 'yomg‘ir yog‘moq', 'fe’l', '下 — tushmoq, yog‘moq · 雨 — yomg‘ir', 'Osmondan yomg‘ir 雨 tomchilari pastga 下 tushmoqda. Soyaboningizni oching.');
+addWord(12, '了', 'le', 'yangi holat yoki o‘zgarish yuklamasi', 'yuklama', '了 — yangilangan holat belgisi', 'Kecha qor yog‘magan edi, bugun yog‘di: 下雪了. Gap oxiridagi 了 yangi holatni bildiradi.');
+addWord(12, '雨', 'yǔ', 'yomg‘ir', 'ot', '雨 — osmondan tushayotgan tomchilar', 'To‘rtburchak bulut ichidan tomchilar tushayotgan 雨 shaklini ko‘ring. Yomg‘ir ovozini eshiting.');
+addWord(12, '有点儿', 'yǒudiǎnr', 'biroz; sal', 'ravish', '有 — bor · 点儿 — ozgina miqdor', 'Sovuqni biroz his qilib, kiyimingizni mahkam yoping: “Sal 有点儿 sovuq”.');
+addWord(12, '觉得', 'juéde', 'his qilmoq; … deb o‘ylamoq', 'fe’l', '觉 — his qilish · 得 — natija, holat', 'Ichingizdagi hisni ayting: “O‘zimni yaxshi his qilyapman 觉得”. Bu sizning fikr yoki tuyg‘uingiz.');
+addWord(12, '冷', 'lěng', 'sovuq', 'sifat', '冷 = 冫 + 令', 'Muz 冫 yonida titrab turgan odamni tasavvur qiling. Qo‘llaringiz muzlaydi — sovuq 冷.');
+addWord(12, '下', 'xià', 'yog‘moq; tushmoq (yomg‘ir, qor)', 'fe’l', '下 — pastga, tushish', 'Bulutdan yomg‘ir yoki qor pastga 下 tushadi. 下雨 — yomg‘ir yog‘moq, 下雪 — qor yog‘moq.');
+addWord(12, '雪', 'xuě', 'qor', 'ot', '雪 = 雨 + 彐', 'Yomg‘ir 雨 oq qor parchalariga aylanadi. Derazada hamma joy oq — qor 雪.');
+addWord(12, '来', 'lái', 'kelmoq', 'fe’l', '来 — sari kelish harakati', 'Do‘stingiz siz tomon qadam tashlab kelyapti. Qo‘l bilan o‘zingizga chaqiring: “Keling 来”.');
+addWord(12, '公司', 'gōngsī', 'kompaniya; firma', 'ot', '公 — umumiy, ochiq · 司 — boshqaruv', 'Xodimlar ishlaydigan ofis binosini ko‘ring. Birgalikda boshqariladigan ish joyi — kompaniya 公司.');
+addWord(12, '生病', 'shēngbìng', 'kasal bo‘lib qolmoq; kasallanmoq', 'fe’l', '生 — paydo bo‘lmoq · 病 — kasallik', 'Birdan holsizlik paydo 生 bo‘ladi va kasallik 病 boshlanadi. Issiq kiyinib, dam oling.');
+addWord(12, '看病', 'kànbìng', 'shifokorga ko‘rinmoq; davolanmoq', 'fe’l', '看 — ko‘rmoq, tekshirmoq · 病 — kasallik', 'Shifokor kasalligingizni 病 tekshiryapti 看. Bemor sifatida shifokorga ko‘rinyapsiz.');
+addWord(12, '病', 'bìng', 'kasal bo‘lib qolmoq; kasallanmoq', 'fe’l', '病 = 疒 + 丙', 'Kasallik 疒 belgisi tushgan odam karavotda yotibdi. U bugun ishga bora olmaydi — kasal 病.');
+addWord(12, '一点儿', 'yīdiǎnr', 'bir oz; biroz', 'son / o‘lchov', '一 — bir · 点儿 — ozgina miqdor', 'Choynakdan choyga ozgina 一点儿 suv qo‘shing. Juda ko‘p emas, faqat bir oz.');
+addWord(12, '药', 'yào', 'dori', 'ot', '药 = 艹 + 约', 'O‘simlik 艹 asosidagi kichik dori idishini ko‘ring. Shifokor tavsiya qilgan 药 ni ichasiz.');
+addWord(12, '天', 'tiān', 'kun (o‘lchov birligi)', 'o‘lchov so‘z', '天 — kun, osmon', 'Kalendar kunlarini sanang: bir 天, ikki 天. Har bir osmon o‘zgarishi bir kunni bildiradi.');
+addWord(12, '回', 'huí', 'qaytmoq; qaytib bormoq', 'fe’l', '回 — ichma-ich qaytish yo‘li obrazi', 'Bosgan yo‘lingizdan uyga qayting. Chiziq yana boshlang‘ich nuqtaga qaytadi 回.');
+addWord(12, '再', 'zài', 'keyin; undan so‘ng', 'ravish', '再 — keyingi qadam', 'Avval dori iching, keyin 再 dam oling. Harakatlarning navbatini belgilaydi.');
+addWord(12, '喝', 'hē', 'ichmoq', 'fe’l', '喝 = 口 + 曷', 'Og‘iz 口 bilan stakandan suv iching. Issiq choy ham, suv ham 喝.');
+addWord(12, '热', 'rè', 'issiq', 'sifat', '热 = 执 + 灬', 'Stakan ostidan bug‘ va olov 灬 issiqligini his qiling. Ehtiyot bo‘ling — issiq 热.');
+addWord(12, '水', 'shuǐ', 'suv', 'ot', '水 — oqayotgan suv obrazi', 'Markaziy oqim va ikki yondagi tomchilarni ko‘ring. Och qoringanda emas, tashnaligingizda 水 iching.');
+
+addWord(13, '可以', 'kěyǐ', 'mumkin; bo‘ladi', 'modal fe’l', '可 — mumkin · 以 — yordamchi belgi', 'Ruxsat so‘rab, bosh egib tasdiq oling: “Kirishim mumkinmi? — Bo‘ladi 可以”.');
+addWord(13, '再', 'zài', 'yana; yana bir marta', 'ravish', '再 — qaytadan', 'Savolni yana bir bor takrorlang: “Yana bir marta 再 ayting, iltimos”.');
+addWord(13, '问题', 'wèntí', 'savol; muammo', 'ot', '问 — so‘ramoq · 题 — mavzu, masala', 'Qo‘l ko‘tarib savol 问 berasiz. Doskadagi mavzu 题 sizni qiziqtiradi — bu 问题.');
+addWord(13, '卖', 'mài', 'sotmoq', 'fe’l', '卖 = 十 + 买 obrazi', 'Do‘kon peshtaxtasida tovarni xaridorga bering va pul oling. Sotish harakati — 卖.');
+addWord(13, '打电话', 'dǎ diànhuà', 'telefon qilmoq; qo‘ng‘iroq qilmoq', 'fe’l', '打 — qilmoq, bosmoq · 电话 — telefon', 'Telefon raqamini bosib 打, qo‘ng‘iroq qiling. Quloqqa telefonni olib: “Alo!” deysiz.');
+addWord(13, '一下', 'yīxià', 'bir marta; biroz (fe’ldan keyin)', 'son / o‘lchov', '一 — bir · 下 — bir harakat', 'Kitobga bir marta 一下 qarashni tasavvur qiling: 看一下 — bir qarash, qisqa harakat.');
+addWord(13, '服务员', 'fúwùyuán', 'ofitsiant; xizmat ko‘rsatuvchi', 'ot', '服务 — xizmat qilmoq · 员 — xodim', 'Restoranda menyuni keltirib, buyurtmangizni so‘rayotgan xodim 员 — ofitsiant.');
+addWord(13, '女士', 'nǚshì', 'xonim; ayol', 'ot', '女 — ayol · 士 — odobli murojaat', 'Restoranda ayol mehmonni odob bilan kuting: “Xonim 女士, marhamat”.');
+addWord(13, '请', 'qǐng', 'iltimos; taklif qilmoq', 'fe’l', '请 = 讠 + 青', 'Mehmonni qo‘l bilan taklif qilib, yumshoq ovozda “Iltimos 请” deysiz.');
+addWord(13, '坐', 'zuò', 'o‘tirmoq', 'fe’l', '坐 = 人 + 人 + 土', 'Stulni ko‘rsatib mehmonni o‘tirishga taklif qiling: “O‘tiring 坐”.');
+addWord(13, '给', 'gěi', 'bermoq', 'fe’l', '给 = 纟 + 合', 'Stakan choyni ikki qo‘l bilan mehmonga uzating: “Marhamat, bering 给” harakati.');
+addWord(13, '杯', 'bēi', 'stakan; chashka', 'ot', '杯 = 木 + 不', 'Stol ustidagi choy chashkasini ko‘ring. Bir 杯 choy — bir chashka choy.');
+addWord(13, '要', 'yào', 'talab qilmoq; so‘ramoq', 'fe’l', '要 — xohish, talab', 'Menyudagi taomni ko‘rsatib buyurtma bering: “Menga shu kerak 要”.');
+addWord(13, '早饭', 'zǎofàn', 'nonushta', 'ot', '早 — erta tong · 饭 — ovqat', 'Ertalab 早 dasturxonga o‘tirasiz. Birinchi ovqat 饭 — nonushta.');
+addWord(13, '这个', 'zhège', 'bu; bu bitta', 'olmosh', '这 — bu · 个 — umumiy o‘lchov', 'Yaqin turgan bitta buyumni ko‘rsating: “Bu 这个”. Uzoqdagi 那个 dan farq qiladi.');
+addWord(13, '面包', 'miànbāo', 'non', 'ot', '面 — un, xamir · 包 — o‘ralgan buyum', 'Issiq, yumshoq non bo‘lagini dasturxonga qo‘ying. Xamir 面 mahsuloti — non 面包.');
+addWord(13, '鸡蛋', 'jīdàn', 'tovuq tuxumi', 'ot', '鸡 — tovuq · 蛋 — tuxum', 'Savatdagi tovuq 鸡 tuxumini 蛋 ko‘ring. Nonushtaga tuxum tayyorlaysiz.');
+addWord(13, '先生', 'xiānsheng', 'janob; erkak kishi', 'ot', '先 — avval, hurmatli · 生 — inson', 'Erkak mehmonga odob bilan murojaat qiling: “Janob 先生, nima buyurtma qilasiz?”');
+addWord(13, '一半', 'yībàn', 'yarim; yarmi', 'son', '一 — bir · 半 — yarim', 'Butun nonni teng ikkiga bo‘ling. Bir bo‘lagi — yarim 一半.');
+addWord(13, '茶', 'chá', 'choy', 'ot', '茶 = 艹 + 人 + 木', 'O‘simlik 艹 barglarini issiq suvga soling. Xushbo‘y choy 茶 tayyor.');
+
+addWord(14, '上', 'shàng', 'chiqmoq; minmoq; transportga o‘tirmoq', 'fe’l', '上 — yuqoriga, ichiga chiqish', 'Poyezd eshigidan ichkariga chiqing: 上火车. Harakat yuqoriga 上 qarab.');
+addWord(14, '火车', 'huǒchē', 'poyezd', 'ot', '火 — olov, yoqilg‘u · 车 — transport', 'Relslarda uzoq vagonlar ketma-ket kelyapti. Kuchli transport 车 — poyezd.');
+addWord(14, '中午', 'zhōngwǔ', 'tush; tush vaqti', 'ot', '中 — o‘rta · 午 — tush', 'Quyosh kunning aynan o‘rtasiga 中 chiqdi. Soat o‘n ikki — tush 中午.');
+addWord(14, '开', 'kāi', 'jo‘namoq (transport)', 'fe’l', '开 — harakatlanmoq, ochilmoq', 'Poyezd eshiklari yopilib, bekatdan harakatlanadi 开. Transport jo‘nashini bildiradi.');
+addWord(14, '有些', 'yǒuxiē', 'ba’zi; ayrim', 'olmosh', '有 — bor · 些 — bir necha', 'Guruhning bir qismini ko‘rsating: “Ba’zi 有些 odamlar kitob o‘qiyapti”.');
+addWord(14, '有的', 'yǒude', 'ba’zi; ayrim (olmosh)', 'olmosh', '有的 — ba’zilari', 'Auditoriyada ayrimlar gaplashyapti, ayrimlar uxlayapti: 有的说话，有的睡觉.');
+addWord(14, '了', 'le', 'bajarilgan harakat yuklamasi (fe’ldan keyin)', 'yuklama', '了 — tugallangan harakat belgisi', 'Kinoni ko‘rib bo‘ldingiz: 看了一个电影. Fe’ldan keyingi 了 harakat bajarilganini ko‘rsatadi.');
+addWord(14, '写', 'xiě', 'yozmoq', 'fe’l', '写 = 冖 + 与', 'Qalamingizni qog‘ozga qo‘yib, bir belgi chizing. Harakatni takrorlang — yozing 写.');
+addWord(14, '都', 'dōu', 'hamma; barcha; ikkalasi ham', 'ravish', '都 = 者 + 阝', 'Guruhdagi hech kimni chetda qoldirmang: hamma 都 keldi. Ikkala odam uchun ham ishlatiladi.');
+addWord(14, '听见', 'tīngjiàn', 'eshitib qolmoq; eshitmoq', 'fe’l', '听 — tinglamoq · 见 — natijaga erishmoq', 'Quloq solib tinglaysiz 听 va ovozni aniq eshitib qolasiz 见. Natija — 听见.');
+addWord(14, '不要', 'búyào', '-ma; qilma (taqiq)', 'ravish', '不 — emas · 要 — xohlamoq, qilmoq', 'Qo‘lingizni yumshoq ko‘tarib to‘xtating: “Gapirma 不要说话”. Taqiqni bildiradi.');
+addWord(14, '说话', 'shuōhuà', 'gapirmoq; gaplashmoq', 'fe’l', '说 — aytmoq · 话 — so‘z, gap', 'Og‘zingizdan so‘zlar 话 chiqmoqda 说. Suhbatdavom etmoqda — gaplashyapsiz.');
+addWord(14, '听', 'tīng', 'tinglamoq; eshitmoq', 'fe’l', '听 = 口 + 斤', 'Quloq solib, atrofdagi ovozga diqqat qiling. O‘qituvchi gapirayotganda tinglang 听.');
+addWord(14, '哪些', 'nǎxiē', 'qaysilar; qaysi narsalar', 'olmosh', '哪 — qaysi · 些 — bir necha', 'Bir nechta belgidan keraklilarini ajratib so‘rang: “Qaysilar 哪些?”');
+addWord(14, '字', 'zì', 'belgi; harf; so‘z', 'ot', '字 = 宀 + 子', 'Tom 宀 ostidagi bola 子 yozuvni o‘rganadi. Har bir yozilgan belgi — 字.');
+addWord(14, '汉语', 'Hànyǔ', 'xitoy tili', 'maxsus ot', '汉 — Xitoy, xan · 语 — til', 'Xitoydan kelgan do‘stingiz bilan uning ona tilida gaplashasiz. Bu til — 汉语.');
+addWord(14, '汉字', 'Hànzì', 'xitoycha belgi; hanzi', 'maxsus ot', '汉 — Xitoy, xan · 字 — belgi', 'Yozuvingizdagi xitoycha belgilarni ko‘rsating. Ularning umumiy nomi — 汉字.');
+addWord(14, '明年', 'míngnián', 'keyingi yil', 'ot', '明 — keyingi, yorqin · 年 — yil', 'Kalendar varag‘ini keyingi yilga oching. Kelasi yil — 明年.');
+addWord(14, '上', 'shàng', 'belgilangan vaqtda boshlamoq; darsga kir moq', 'fe’l', '上 — boshlash, chiqish', 'Soat belgilangan vaqtni ko‘rsatdi va dars boshlandi: 上课. Belgilangan ishga kirish — 上.');
+addWord(14, '中学', 'zhōngxué', 'o‘rta maktab', 'ot', '中 — o‘rta · 学 — maktab, ta’lim', 'Boshlang‘ich va oliy o‘quv yurti orasidagi o‘rta 中 bosqich — o‘rta maktab.');
+addWord(14, '小学', 'xiǎoxué', 'boshlang‘ich maktab', 'ot', '小 — kichik, boshlang‘ich · 学 — maktab', 'Kichik 小 bolalar ilk bilim oladigan maktab 学 — boshlang‘ich maktab.');
+addWord(14, '中学生', 'zhōngxuéshēng', 'o‘rta maktab o‘quvchisi', 'ot', '中学 — o‘rta maktab · 生 — o‘quvchi', 'O‘rta maktab 中学 formasini kiygan o‘quvchi 生 darsga kiryapti.');
+addWord(14, '小学生', 'xiǎoxuéshēng', 'boshlang‘ich maktab o‘quvchisi', 'ot', '小学 — boshlang‘ich maktab · 生 — o‘quvchi', 'Kichik sumkali bola boshlang‘ich maktabga 小学 kiryapti. U — 小学生.');
+addWord(14, '上学', 'shàngxué', 'maktabga bormoq; maktabda o‘qimoq', 'fe’l', '上 — boshlamoq, kirish · 学 — ta’lim', 'Ertalab sumkangizni olib, maktab eshigiga kiring 上学. O‘qish kuni boshlandi.');
+addWord(14, '他们', 'tāmen', 'ular (erkaklar yoki aralash guruh)', 'olmosh', '他 — u (erkak) · 们 — ko‘plik', 'Bir nechta yigitni ko‘rsating: “Ular 他们”. Aralash guruh uchun ham ishlatiladi.');
+addWord(14, '她们', 'tāmen', 'ular (ayollar)', 'olmosh', '她 — u (ayol) · 们 — ko‘plik', 'Faqat ayollardan iborat guruhni ko‘rsating: “Ular 她们”. Ayol 女 qismini eslab qoling.');
+addWord(14, '它们', 'tāmen', 'ular (narsalar yoki hayvonlar)', 'olmosh', '它 — u (narsa, hayvon) · 们 — ko‘plik', 'Bir nechta buyum yoki hayvonni ko‘rsating. Odam emas: ular 它们.');
+addWord(14, '晚', 'wǎn', 'kech', 'sifat', '晚 = 日 + 免', 'Soat rejalashtirilgan vaqtdan o‘tdi. Kech qolib 晚, qadamni tezlashtirasiz.');
+
+addWord(15, '爱', 'ài', 'sevmoq; yoqtirmoq', 'fe’l', '爱 = 爫 + 冖 + 友', 'Yaqin do‘stingizni 友 yurakdan quchoqlang. Mehr va yoqtirish hissi — 爱.');
+addWord(15, '哪个', 'nǎge', 'qaysi bitta; qaysi', 'olmosh', '哪 — qaysi · 个 — umumiy o‘lchov', 'Bir nechta taom orasidan bittasini tanlab so‘rang: “Qaysi 哪个?”');
+addWord(15, '去年', 'qùnián', 'o‘tgan yil', 'ot', '去 — o‘tib ketmoq · 年 — yil', 'Kalendar varag‘ini bir yil ortga qaytaring. O‘tib ketgan 去 yil 年 — o‘tgan yil.');
+addWord(15, '男朋友', 'nánpéngyou', 'yigit do‘st; sevgili yigit', 'ot', '男 — erkak · 朋友 — do‘st', 'Yaqin yigit do‘stingiz 男朋友 bilan sayohat suratini ko‘ryapsiz. Erkak 男 va do‘st 朋友 ni birlashtiring.');
+addWord(15, '几', 'jǐ', 'bir necha; qancha (son)', 'son', '几 — kichik miqdor savoli', 'Bir nechta olmani sanab so‘rang: “Nechta 几?” yoki “Bir necha 几 yil oldin”.');
+addWord(15, '年', 'nián', 'yil', 'ot', '年 — yil', 'Kalendar varag‘idagi yil raqamini ko‘ring. Har bir to‘liq aylanish bir 年.');
+addWord(15, '好玩儿', 'hǎowánr', 'qiziqarli; ko‘ngilochar', 'sifat', '好 — yaxshi · 玩儿 — o‘ynamoq', 'Sayohatda juda quvonoq o‘ynadingiz 玩儿. Joy sizga yoqdi: “Qiziqarli 好玩儿!”');
+addWord(15, '西安', 'Xī’ān', 'Xi’an (shahar)', 'maxsus ot', '西 — g‘arb · 安 — tinch, xavfsiz', 'Xitoy xaritasining g‘arbiy 西 qismida qadimiy Xi’an shahrini belgilang. Terrakota armiyasini xayol qiling.');
+addWord(15, '北京', 'Běijīng', 'Pekin; Beijing', 'maxsus ot', '北 — shimol · 京 — poytaxt', 'Xaritada shimoliy 北 poytaxt 京 ni toping. Xitoy poytaxti — Beijing.');
+addWord(15, '飞机', 'fēijī', 'samolyot', 'ot', '飞 — uchmoq · 机 — mashina, qurilma', 'Uchadigan 飞 qurilma 机 osmonga ko‘tariladi. Bulutlar orasidan samolyotni ko‘ring.');
+addWord(15, '要', 'yào', 'kerak bo‘lmoq; (vaqt) olmoq', 'fe’l', '要 — talab, zarur miqdor', 'Safar xaritasiga qarang: “Necha soat kerak 要?” Harakat yoki vaqt uchun zarur miqdorni bildiradi.');
+addWord(15, '小时', 'xiǎoshí', 'soat (vaqt davomiyligi)', 'ot', '小 — kichik · 时 — vaqt', 'Soatning katta bo‘linishini sanang: bir 小时. Safar necha soat davom etadi?');
+addWord(15, '家人', 'jiārén', 'oila a’zolari', 'ot', '家 — uy, oila · 人 — odamlar', 'Uy 家 ichidagi yaqin odamlaringizni 人 yig‘ing. Ona, ota va farzandlar — oila a’zolari.');
+addWord(15, '时间', 'shíjiān', 'vaqt; muddat', 'ot', '时 — vaqt · 间 — oraliq', 'Ikki nuqta orasidagi 间 vaqtni 时 o‘lchang. Safar qancha vaqt oladi — shu muddat.');
+addWord(15, '机场', 'jīchǎng', 'aeroport', 'ot', '机 — samolyot · 场 — maydon, joy', 'Samolyotlar 机 turgan katta maydon 场 ni ko‘ring. Uchish-qo‘nish joyi — aeroport.');
+addWord(15, '接', 'jiē', 'kutib olmoq; qarshi olmoq', 'fe’l', '接 = 扌 + 妾', 'Aeroportda qo‘lingizni 扌 ko‘tarib, kelayotgan mehmonni kutib oling 接.');
+addWord(15, '住', 'zhù', 'yashamoq; qolmoq', 'fe’l', '住 = 亻 + 主', 'Odam 亻 uyga kirib, u yerda yashash uchun joylashadi. Mehmonxonada qolish ham 住.');
+addWord(15, '早', 'zǎo', 'erta', 'sifat', '早 = 日 + 十', 'Quyosh 日 hali endi chiqyapti. Uyg‘onish uchun juda erta 早.');
+addWord(15, '那', 'nà', 'unda; shunda', 'bog‘lovchi', '那 — shunday bo‘lsa', 'Rejani eshitib qaror qilasiz: “Unda 那, aeroportda uchrashamiz”. Oldingi gapga xulosa bog‘laydi.');
+addWord(15, '大兴机场', 'Dàxīng Jīchǎng', 'Daxing aeroporti', 'maxsus ot', '大兴 — Daxing · 机场 — aeroport', 'Pekin xaritasida ulkan Daxing aeroportini belgilang. Uchrashuv nuqtangiz — 大兴机场.');
+
 const lessonOrder = {};
 words.forEach(word => {
   lessonOrder[word.lesson] = (lessonOrder[word.lesson] || 0) + 1;
@@ -348,7 +475,32 @@ const characterData = {
   '服': ['fu', 'kiyim; libos', '月 + 卩 + 又'], '件': ['jiàn', 'ta; buyum', '亻 + 牛'],
   '元': ['yuán', 'yuan; Xitoy pul birligi', '二 + 儿'], '样': ['yàng', 'ko‘rinish; tur', '木 + 羊'],
   '贵': ['guì', 'qimmat', '中 + 一 + 贝'], '穿': ['chuān', 'kiymoq; teshib o‘tmoq', '穴 + 牙'],
-  '男': ['nán', 'erkak', '田 + 力']
+  '男': ['nán', 'erkak', '田 + 力'],
+  '时': ['shí', 'vaqt; soat', '日 + 寸'], '候': ['hòu', 'holat; kutish', '亻 + 侯'],
+  '知': ['zhī', 'bilmoq', '矢 + 口'], '道': ['dào', 'yo‘l; usul', '首 + 辶'],
+  '正': ['zhèng', 'aynan; to‘g‘ri', '一 + 止'], '找': ['zhǎo', 'qidirmoq', '扌 + 戈'],
+  '开': ['kāi', 'ochmoq; boshlamoq', '开'], '弟': ['dì', 'uka', '弟'],
+  '床': ['chuáng', 'karavot', '广 + 木'], '睡': ['shuì', 'uxlamoq', '目 + 垂'],
+  '觉': ['jiào', 'uyqu; his qilish', '⺍ + 冖 + 见'], '昨': ['zuó', 'kecha; o‘tgan', '日 + 乍'],
+  '说': ['shuō', 'gapirmoq; aytmoq', '讠 + 兑'], '要': ['yào', 'xohlamoq; kerak', '覀 + 女'],
+  '雨': ['yǔ', 'yomg‘ir', '雨'], '了': ['le', 'yuklama; o‘zgarish belgisi', '了'],
+  '得': ['de', 'yordamchi belgi; natija', '彳 + 㝵'], '冷': ['lěng', 'sovuq', '冫 + 令'],
+  '雪': ['xuě', 'qor', '雨 + 彐'], '来': ['lái', 'kelmoq', '来'],
+  '公': ['gōng', 'umumiy; ochiq', '八 + 厶'], '司': ['sī', 'boshqaruv; idora', '司'],
+  '药': ['yào', 'dori', '艹 + 约'], '回': ['huí', 'qaytmoq', '囗 + 口'],
+  '喝': ['hē', 'ichmoq', '口 + 曷'], '热': ['rè', 'issiq', '执 + 灬'],
+  '可': ['kě', 'mumkin; bo‘ladi', '丁 + 口'], '以': ['yǐ', 'yordamchi belgi; bilan', '以'],
+  '题': ['tí', 'mavzu; savol', '是 + 页'], '卖': ['mài', 'sotmoq', '十 + 买'],
+  '打': ['dǎ', 'urmoq; bosmoq', '扌 + 丁'], '务': ['wù', 'ish; xizmat', '夂 + 力'],
+  '士': ['shì', 'odobli murojaat; kishi', '士'], '给': ['gěi', 'bermoq', '纟 + 合'],
+  '鸡': ['jī', 'tovuq', '又 + 鸟'], '蛋': ['dàn', 'tuxum', '疋 + 虫'],
+  '先': ['xiān', 'avval; oldin', '⺧ + 儿'], '茶': ['chá', 'choy', '艹 + 人 + 木'],
+  '火': ['huǒ', 'olov', '火'], '写': ['xiě', 'yozmoq', '冖 + 与'],
+  '都': ['dōu', 'hamma; barcha', '者 + 阝'], '汉': ['hàn', 'xan; Xitoy', '氵 + 又'],
+  '语': ['yǔ', 'til; so‘z', '讠 + 吾'], '爱': ['ài', 'sevmoq; yoqtirmoq', '爫 + 冖 + 友'],
+  '北': ['běi', 'shimol', '北'], '京': ['jīng', 'poytaxt', '亠 + 口 + 小'],
+  '飞': ['fēi', 'uchmoq', '飞'], '场': ['chǎng', 'maydon; joy', '场'],
+  '接': ['jiē', 'kutib olmoq; qarshi olmoq', '扌 + 妾'], '住': ['zhù', 'yashamoq; qolmoq', '亻 + 主']
 };
 
 const characters = {};

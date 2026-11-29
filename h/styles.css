@@ -364,9 +364,10 @@ kbd { padding: 2px 5px; background: #f0ede7; border: 1px solid #dfdad1; border-b
 .find-mode-switch button strong { font-size: 11px; }
 .find-mode-switch button small { margin-top: 3px; font-size: 9px; }
 .find-mode-switch button.active { border-color: #e5ddd3; background: white; color: var(--red); box-shadow: 0 2px 7px rgba(48,39,28,.07); }
-.find-scope-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.find-scope-switch { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 7px; margin-top: 10px; }
 .find-scope-switch button { min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--muted); font-size: 10px; font-weight: 700; }
 .find-scope-switch button.active { border-color: #d9a89e; background: var(--red-soft); color: var(--red); }
+.find-scope-note { margin: 8px 2px 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .find-game { max-width: 900px; margin: 0 auto; }
 .find-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .find-stats > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 16px; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 10px; }

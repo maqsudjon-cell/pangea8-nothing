@@ -342,9 +342,21 @@ function findSimilarity(word, candidate) {
   return shared * 4 + sharedParts * 1.4 + confusion * 2 + lengthScore + (word.type === candidate.type ? 0.35 : 0);
 }
 
-function buildFindBoard(target) {
+function mixedFindCandidates() {
+  const byHanzi = new Map();
+  words.forEach(word => {
+    if (word.lesson <= state.lesson) byHanzi.set(word.hanzi, word);
+  });
+  return [...byHanzi.values()];
+}
+
+function buildFindBoard(target, candidates = activeWords) {
   const count = matchMedia('(max-width: 700px)').matches ? 6 : 8;
-  const ranked = activeWords.filter(word => word.id !== target.id).map(word => ({ word, score: findSimilarity(target, word) })).sort((a, b) => b.score - a.score || a.word.order - b.word.order);
+  const unique = new Map();
+  candidates.forEach(word => {
+    if (word.id !== target.id && word.hanzi !== target.hanzi && !unique.has(word.hanzi)) unique.set(word.hanzi, word);
+  });
+  const ranked = [...unique.values()].map(word => ({ word, score: findSimilarity(target, word) })).sort((a, b) => b.score - a.score || a.word.order - b.word.order);
   const similar = shuffled(ranked.slice(0, Math.min(ranked.length, (count - 1) * 2)).map(entry => entry.word));
   const selected = similar.slice(0, Math.ceil((count - 1) * 0.65));
   const selectedIds = new Set(selected.map(word => word.id));
@@ -364,20 +376,32 @@ function findFeedback(word) {
 
 function renderFindStart() {
   const difficult = difficultFindWords();
-  if (!difficult.length) state.findScope = 'lesson';
-  $('#find-area').innerHTML = `<div class="find-start"><div class="find-start-demo" aria-hidden="true"><span>工作</span><span class="demo-missed">里</span><span>米饭</span><span>谁</span></div><span class="section-kicker">AQILLI DOSKA</span><h2>${activeWords.length} ta hanzini toping</h2><p>Har safar kichik doska ochiladi. O‘xshash hanzilar diqqatingizni sinaydi, xato so‘z 2–3 savoldan keyin qaytadi. Qiyin so‘zlaringiz keyingi mashqlarda ham saqlanadi.</p><div class="find-start-options"><span class="find-option-label">SAVOL TURI</span><div class="find-mode-switch" role="group" aria-label="Savol turi"><button data-find-mode="guided" class="${state.findMode === 'guided' ? 'active' : ''}" aria-pressed="${state.findMode === 'guided'}"><strong>Pinyin + ma’no</strong><small>Yordam bilan topish</small></button><button data-find-mode="recall" class="${state.findMode === 'recall' ? 'active' : ''}" aria-pressed="${state.findMode === 'recall'}"><strong>Faqat ma’no</strong><small>Yoddan eslash</small></button></div>${difficult.length ? `<div class="find-scope-switch" role="group" aria-label="Mashq doirasi"><button data-find-scope="lesson" class="${state.findScope === 'lesson' ? 'active' : ''}" aria-pressed="${state.findScope === 'lesson'}">Butun dars · ${activeWords.length}</button><button data-find-scope="difficult" class="${state.findScope === 'difficult' ? 'active' : ''}" aria-pressed="${state.findScope === 'difficult'}">Qiyin so‘zlar · ${difficult.length}</button></div>` : ''}</div><div class="quiz-meta"><span>6–8 ta belgi</span><span>Xatosiz +100 ball</span><span>Vaqt cheklanmagan</span></div><button class="primary-button" id="start-find">O‘yinni boshlash <span aria-hidden="true">→</span></button></div>`;
+  if (!difficult.length && state.findScope === 'difficult') state.findScope = 'lesson';
+  const mixedCount = mixedFindCandidates().length;
+  const sessionCount = state.findScope === 'mixed' ? Math.min(20, mixedCount) : state.findScope === 'difficult' ? difficult.length : activeWords.length;
+  $('#find-area').innerHTML = `<div class="find-start"><div class="find-start-demo" aria-hidden="true"><span>工作</span><span class="demo-missed">里</span><span>米饭</span><span>谁</span></div><span class="section-kicker">AQILLI DOSKA</span><h2>${sessionCount} ta hanzini toping</h2><p>Har safar kichik doska ochiladi. O‘xshash hanzilar diqqatingizni sinaydi, xato so‘z qisqa tanaffusdan keyin, takroriy xato esa tezroq qaytadi.</p><div class="find-start-options"><span class="find-option-label">SAVOL TURI</span><div class="find-mode-switch" role="group" aria-label="Savol turi"><button data-find-mode="guided" class="${state.findMode === 'guided' ? 'active' : ''}" aria-pressed="${state.findMode === 'guided'}"><strong>Pinyin + ma’no</strong><small>Yordam bilan topish</small></button><button data-find-mode="recall" class="${state.findMode === 'recall' ? 'active' : ''}" aria-pressed="${state.findMode === 'recall'}"><strong>Faqat ma’no</strong><small>Yoddan eslash</small></button></div><div class="find-scope-switch" role="group" aria-label="Mashq doirasi"><button data-find-scope="lesson" class="${state.findScope === 'lesson' ? 'active' : ''}" aria-pressed="${state.findScope === 'lesson'}">Butun dars · ${activeWords.length}</button><button data-find-scope="mixed" class="${state.findScope === 'mixed' ? 'active' : ''}" aria-pressed="${state.findScope === 'mixed'}">Aralash · 1–${state.lesson}</button>${difficult.length ? `<button data-find-scope="difficult" class="${state.findScope === 'difficult' ? 'active' : ''}" aria-pressed="${state.findScope === 'difficult'}">Qiyin so‘zlar · ${difficult.length}</button>` : ''}</div>${state.findScope === 'mixed' ? `<p class="find-scope-note">1–${state.lesson}-darslardan takrorlashga eng kerakli ${Math.min(20, mixedCount)} ta so‘z tanlanadi.</p>` : ''}</div><div class="quiz-meta"><span>6–8 ta belgi</span><span>Xatosiz +100 ball</span><span>Vaqt cheklanmagan</span></div><button class="primary-button" id="start-find">O‘yinni boshlash <span aria-hidden="true">→</span></button></div>`;
 }
 
-function startFind(mode = state.findMode, scope = state.findScope) {
-  let pool = scope === 'difficult' ? difficultFindWords() : activeWords;
-  if (!pool.length) {
-    pool = activeWords;
+function startFind(mode = state.findMode, scope = state.findScope, practicePool = null) {
+  const hasPracticePool = Array.isArray(practicePool) && practicePool.length > 0;
+  let candidates = activeWords;
+  let queue;
+  if (scope === 'mixed') {
+    candidates = mixedFindCandidates();
+    queue = hasPracticePool ? weightedFindOrder(practicePool) : weightedFindOrder(candidates).slice(0, Math.min(20, candidates.length));
+  } else {
+    const pool = hasPracticePool ? practicePool : scope === 'difficult' ? difficultFindWords() : activeWords;
+    queue = weightedFindOrder(pool);
+  }
+  if (!queue.length) {
+    candidates = activeWords;
     scope = 'lesson';
+    queue = weightedFindOrder(activeWords);
   }
   state.findMode = mode;
   state.findScope = scope;
   state.find = {
-    queue: weightedFindOrder(pool), total: pool.length, scope, mode, solved: new Set(), score: 0, streak: 0, bestStreak: 0,
+    queue, total: queue.length, candidates, scope, mode, solved: new Set(), score: 0, streak: 0, bestStreak: 0,
     attempts: 0, correctAttempts: 0, answered: false, wrongIds: [], mistakes: {}, lastCorrect: null, lastPoints: 0
   };
   renderFind();
@@ -399,7 +423,7 @@ function renderFind() {
   if (!game.queue.length) return renderFindResult();
   const word = game.queue[0];
   const accuracy = game.attempts ? Math.round(game.correctAttempts / game.attempts * 100) : 100;
-  game.board = buildFindBoard(word);
+  game.board = buildFindBoard(word, game.candidates);
   const board = game.board.map((item, index) => {
     const classes = ['find-word'];
     if (game.answered && item.id === word.id) classes.push(game.lastCorrect ? 'correct-target' : 'missed-target');
@@ -479,8 +503,9 @@ function answerFind(answerId) {
     stats.wrong = Number(stats.wrong || 0) + 1;
     stats.streak = 0;
     game.streak = 0;
-    game.mistakes[word.id] = (game.mistakes[word.id] || 0) + 1;
-    const gap = 3 + Math.floor(Math.random() * 2);
+    const previousMistakes = Number(game.mistakes[word.id] || 0);
+    game.mistakes[word.id] = previousMistakes + 1;
+    const gap = previousMistakes ? 2 : 3 + Math.floor(Math.random() * 2);
     game.queue.splice(Math.min(gap, game.queue.length), 0, word);
     if (answerId) {
       stats.confusions[answerId] = Number(stats.confusions[answerId] || 0) + 1;
@@ -513,7 +538,7 @@ function nextFind() {
 function renderFindResult() {
   const game = state.find;
   const accuracy = game.attempts ? Math.round(game.correctAttempts / game.attempts * 100) : 0;
-  const difficult = Object.entries(game.mistakes).sort((a, b) => b[1] - a[1]).map(([id, count]) => ({ word: activeWords.find(item => item.id === Number(id)), count })).filter(entry => entry.word);
+  const difficult = Object.entries(game.mistakes).sort((a, b) => b[1] - a[1]).map(([id, count]) => ({ word: words.find(item => item.id === Number(id)), count })).filter(entry => entry.word);
   $('#find-area').innerHTML = `<div class="find-result"><span class="section-kicker">MASHQ YAKUNLANDI</span><div class="result-score">${accuracy}%</div><h2>${difficult.length ? 'Qiyin so‘zlarni mustahkamlaymiz!' : 'Barcha so‘zlar topildi!'}</h2><p>${game.score} ball · eng uzun seriya ${game.bestStreak}× · ${game.attempts} ta urinish</p>${difficult.length ? `<div class="difficult-list"><h3>Keyingi mashq uchun qiyin so‘zlar</h3>${difficult.map(({ word, count }) => `<div><span lang="zh">${word.hanzi}</span><p><strong>${word.pinyin}</strong>${escapeHTML(word.meaning)}</p><small>${count} xato</small></div>`).join('')}</div>` : '<p class="perfect-note">Hech qanday xato yo‘q. Endi “Faqat ma’no” yoki “Yoddan yozish” bilan mustahkamlang.</p>'}<div class="result-actions">${difficult.length ? `<button class="secondary-button" id="practice-difficult-find">Faqat qiyinlar · ${difficult.length}</button>` : '<button class="secondary-button" data-go="cards">Kartochkalar</button>'}<button class="primary-button" id="restart-find">Yana o‘ynash <span aria-hidden="true">↻</span></button></div></div>`;
 }
 
@@ -736,7 +761,10 @@ $('#find-area').addEventListener('click', event => {
   }
   if (event.target.closest('#start-find')) return startFind();
   if (event.target.closest('#restart-find')) return startFind(state.find?.mode, state.find?.scope);
-  if (event.target.closest('#practice-difficult-find')) return startFind(state.find?.mode, 'difficult');
+  if (event.target.closest('#practice-difficult-find')) {
+    const retry = Object.keys(state.find?.mistakes || {}).map(Number).map(id => words.find(word => word.id === id)).filter(Boolean);
+    return startFind(state.find?.mode, state.find?.scope, retry);
+  }
   const answer = event.target.closest('[data-find-id]');
   if (answer) answerFind(Number(answer.dataset.findId));
   if (event.target.closest('#find-unknown')) answerFind(null);
