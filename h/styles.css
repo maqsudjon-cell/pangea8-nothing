@@ -672,7 +672,7 @@ a.source-row:hover { background: rgba(255,255,255,.45); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (max-width: 700px) {
   .main-content { padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
-  .sidebar .main-nav { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; margin: 0; padding: 7px; background: rgba(248,252,255,.72); border: 1px solid rgba(255,255,255,.85); border-radius: 27px; box-shadow: inset 0 1px 0 white, 0 16px 40px rgba(45,65,105,.2); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); }
+  .sidebar .main-nav { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; margin: 0; padding: 7px; background: rgba(248,252,255,.84); border: 1px solid rgba(255,255,255,.85); border-radius: 27px; box-shadow: inset 0 1px 0 white, 0 16px 40px rgba(45,65,105,.2); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); }
   .sidebar .main-nav .nav-item { min-width: 0; min-height: 54px; justify-content: center; gap: 3px; padding: 7px 2px; color: #607089; border-radius: 18px; }
   .sidebar .main-nav .nav-item.active { color: var(--red); background: rgba(255,255,255,.78); box-shadow: inset 0 1px 0 white, 0 5px 15px rgba(70,92,135,.1); }
   .sidebar .main-nav .nav-item svg { width: 20px; height: 20px; }
@@ -715,5 +715,33 @@ a.source-row:hover { background: rgba(255,255,255,.45); }
   .topbar-kicker { font-size: 11px; }
   .hero-copy h1 { font-size: 26px; }
   .hero-character span { font-size: 46px; }
+}
+.liquid-lens { display: none; }
+@media (max-width: 700px) {
+  .sidebar .main-nav.liquid-ready { overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .sidebar .main-nav.liquid-ready > .nav-item { position: relative; z-index: 1; }
+  .sidebar .main-nav.liquid-ready > .nav-item.active { color: #246fc3; background: rgba(255,255,255,.16); box-shadow: none; }
+  .liquid-lens { position: absolute; top: 50%; left: 0; z-index: 6; display: block; width: 138px; height: 82px; overflow: hidden; pointer-events: none; background: rgba(255,255,255,.12); border-radius: 47% 53% 50% 46% / 48% 45% 55% 52%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.72), inset 5px 0 9px -5px rgba(0,213,255,.75), inset -5px 0 9px -5px rgba(255,55,145,.55), 0 12px 24px rgba(50,80,130,.17); will-change: transform; }
+  .liquid-lens-glass { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 32% 8%, rgba(255,255,255,.5), transparent 42%), radial-gradient(ellipse at 0% 50%, rgba(0,213,255,.12), transparent 42%), radial-gradient(ellipse at 100% 55%, rgba(255,55,145,.1), transparent 42%); -webkit-backdrop-filter: blur(.6px) saturate(1.35) contrast(1.04); backdrop-filter: blur(.6px) saturate(1.35) contrast(1.04); }
+  .liquid-lens-clone { position: absolute; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; box-sizing: border-box; padding: 7px; transform: scale(1.18); will-change: transform; }
+  .liquid-lens-clone .nav-item { min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 7px 2px; color: #1e2c42; background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none !important; transform: none !important; font-size: 9px; font-weight: 600; line-height: 1; }
+  .liquid-lens-clone .nav-item.active { color: #087ff0; }
+  .liquid-lens-clone .nav-item svg { width: 21px; height: 21px; stroke-width: 1.85; }
+  .liquid-lens-clone .nav-item span { font-size: 9px; }
+  .liquid-lens-clone.is-cyan, .liquid-lens-clone.is-magenta { z-index: 2; opacity: .48; mix-blend-mode: multiply; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse at center, transparent 44%, rgba(0,0,0,.2) 60%, #000 84%); mask-image: radial-gradient(ellipse at center, transparent 44%, rgba(0,0,0,.2) 60%, #000 84%); }
+  .liquid-lens-clone.is-cyan { color: #00bdeb; transform: translateX(-1.7px) scale(1.18); }
+  .liquid-lens-clone.is-magenta { color: #ff3b81; transform: translateX(1.7px) scale(1.18); }
+  .liquid-lens-clone.is-cyan .nav-item, .liquid-lens-clone.is-cyan .nav-item.active { color: #00bdeb; }
+  .liquid-lens-clone.is-magenta .nav-item, .liquid-lens-clone.is-magenta .nav-item.active { color: #ff3b81; }
+  .liquid-lens-rim { position: absolute; inset: 0; z-index: 3; padding: 2px; background: conic-gradient(from 210deg, rgba(0,213,255,.85), rgba(255,255,255,.12) 18%, rgba(255,214,10,.65) 35%, rgba(255,59,129,.7) 52%, rgba(255,255,255,.18) 72%, rgba(0,213,255,.8)); border-radius: inherit; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .72; filter: blur(.2px); }
+  .liquid-lens-shine { position: absolute; inset: 1px; z-index: 4; background: linear-gradient(118deg, rgba(255,255,255,.65), rgba(255,255,255,.06) 24%, transparent 48%, rgba(255,255,255,.12) 78%, rgba(255,255,255,.35)); border-radius: inherit; box-shadow: inset 0 1px 1px rgba(255,255,255,.95), inset 0 -2px 4px rgba(70,100,150,.1); }
+  .liquid-lens-shine::before { content: ""; position: absolute; left: 17%; right: 19%; top: 5px; height: 18px; border-top: 2px solid rgba(255,255,255,.88); border-radius: 50%; filter: blur(.3px); transform: rotate(-4deg); }
+  .liquid-lens-shine::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 4px; height: 8px; background: radial-gradient(ellipse, rgba(255,255,255,.35), transparent 70%); border-radius: 50%; }
+}
+@media (max-width: 390px) {
+  .liquid-lens { width: 128px; height: 80px; }
+}
+@media (max-width: 340px) {
+  .liquid-lens { width: 118px; height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }

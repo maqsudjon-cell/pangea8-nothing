@@ -148,6 +148,7 @@ function switchView(view) {
   if (view === 'find' && !state.find) renderFindStart();
   if (view === 'write') mountWriter();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.dispatchEvent(new CustomEvent('hanzi:viewchange', { detail: view }));
 }
 
 function setLesson(lesson, initial = false) {
@@ -901,3 +902,218 @@ $('#today').textContent = `${now.getDate()}-${months[now.getMonth()]}, ${weekday
 setLesson(state.lesson, true);
 const initialView = new URLSearchParams(location.search).get('view');
 if (['words', 'cards', 'find', 'write', 'quiz'].includes(initialView)) switchView(initialView);
+
+function setupLiquidNavigation() {
+  const nav = $('.main-nav');
+  const mobileMedia = window.matchMedia('(max-width: 700px)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = [...nav.children].filter(child => child.classList?.contains('nav-item'));
+  const lens = document.createElement('div');
+  lens.className = 'liquid-lens';
+  lens.setAttribute('aria-hidden', 'true');
+
+  function makeClone(channel) {
+    const clone = document.createElement('div');
+    clone.className = `liquid-lens-clone ${channel}`;
+    buttons.forEach(button => {
+      const copy = button.cloneNode(true);
+      copy.tabIndex = -1;
+      copy.removeAttribute('data-view');
+      copy.removeAttribute('aria-current');
+      copy.setAttribute('aria-hidden', 'true');
+      clone.append(copy);
+    });
+    return clone;
+  }
+
+  const glass = document.createElement('div');
+  glass.className = 'liquid-lens-glass';
+  const mainClone = makeClone('is-main');
+  const cyanClone = makeClone('is-cyan');
+  const magentaClone = makeClone('is-magenta');
+  const rim = document.createElement('div');
+  rim.className = 'liquid-lens-rim';
+  const shine = document.createElement('div');
+  shine.className = 'liquid-lens-shine';
+  const clones = [mainClone, cyanClone, magentaClone];
+  lens.append(glass, mainClone, cyanClone, magentaClone, rim, shine);
+  nav.append(lens);
+  nav.classList.add('liquid-ready');
+
+  let currentX = 0;
+  let targetX = 0;
+  let velocity = 0;
+  let frame = 0;
+  let lastTime = 0;
+  let dragging = false;
+  let dragMoved = false;
+  let dragStartX = 0;
+  let activePointer = null;
+  let suppressClick = false;
+
+  function activeButton() {
+    return buttons.find(button => button.classList.contains('active')) || buttons[0];
+  }
+
+  function syncActive() {
+    clones.forEach(clone => {
+      [...clone.children].forEach((button, index) => button.classList.toggle('active', buttons[index].classList.contains('active')));
+    });
+  }
+
+  function lensBounds() {
+    const half = (lens.offsetWidth || 138) / 2;
+    const min = Math.max(28, half - 8);
+    return { min, max: Math.max(min, nav.clientWidth - half + 8) };
+  }
+
+  function clampX(value) {
+    const { min, max } = lensBounds();
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function buttonCenter(button) {
+    const navRect = nav.getBoundingClientRect();
+    const rect = button.getBoundingClientRect();
+    return rect.left - navRect.left + rect.width / 2;
+  }
+
+  function renderLens() {
+    if (!mobileMedia.matches) return;
+    const navWidth = nav.clientWidth;
+    const navHeight = nav.clientHeight;
+    const lensWidth = lens.offsetWidth || 138;
+    const lensHeight = lens.offsetHeight || 82;
+    const lensLeft = currentX - lensWidth / 2;
+    const stretch = Math.min(Math.abs(velocity) * .009, .13);
+    lens.style.transform = `translate3d(${lensLeft}px,-50%,0) scaleX(${1 + stretch}) scaleY(${1 - stretch * .45})`;
+    clones.forEach(clone => {
+      clone.style.width = `${navWidth}px`;
+      clone.style.height = `${navHeight}px`;
+      clone.style.left = `${-lensLeft}px`;
+      clone.style.top = `${(lensHeight - navHeight) / 2}px`;
+      clone.style.transformOrigin = `${currentX}px ${navHeight / 2}px`;
+    });
+  }
+
+  function animate(time) {
+    const deltaTime = Math.min(2, (time - lastTime) / 16.667 || 1);
+    lastTime = time;
+    const distance = targetX - currentX;
+    velocity += distance * .14 * deltaTime;
+    velocity *= Math.pow(.66, deltaTime);
+    currentX += velocity * deltaTime;
+    if (Math.abs(distance) < .08 && Math.abs(velocity) < .08) {
+      currentX = targetX;
+      velocity = 0;
+      frame = 0;
+      renderLens();
+      return;
+    }
+    renderLens();
+    frame = requestAnimationFrame(animate);
+  }
+
+  function startAnimation() {
+    if (reduceMotion.matches) {
+      currentX = targetX;
+      velocity = 0;
+      renderLens();
+      return;
+    }
+    if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+  }
+
+  function moveToButton(button, immediate = false) {
+    if (!button) return;
+    targetX = clampX(buttonCenter(button));
+    if (immediate || reduceMotion.matches) {
+      currentX = targetX;
+      velocity = 0;
+      renderLens();
+    } else startAnimation();
+  }
+
+  function pointerPosition(event) {
+    const rect = nav.getBoundingClientRect();
+    return clampX(event.clientX - rect.left);
+  }
+
+  nav.addEventListener('click', event => {
+    if (suppressClick) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClick = false;
+      return;
+    }
+    const button = event.target.closest('.nav-item');
+    if (buttons.includes(button)) moveToButton(button);
+  }, true);
+
+  nav.addEventListener('focusin', event => {
+    if (mobileMedia.matches && buttons.includes(event.target)) moveToButton(event.target);
+  });
+
+  nav.addEventListener('pointerdown', event => {
+    if (!mobileMedia.matches || event.button !== 0) return;
+    dragging = true;
+    dragMoved = false;
+    dragStartX = event.clientX;
+    activePointer = event.pointerId;
+    try { nav.setPointerCapture(event.pointerId); } catch {}
+    targetX = pointerPosition(event);
+    startAnimation();
+  });
+
+  nav.addEventListener('pointermove', event => {
+    if (!dragging || event.pointerId !== activePointer) return;
+    if (Math.abs(event.clientX - dragStartX) > 5) dragMoved = true;
+    targetX = pointerPosition(event);
+    startAnimation();
+  });
+
+  function finishDrag(event, cancelled = false) {
+    if (!dragging || event.pointerId !== activePointer) return;
+    const position = pointerPosition(event);
+    dragging = false;
+    activePointer = null;
+    try { nav.releasePointerCapture(event.pointerId); } catch {}
+    if (cancelled) {
+      moveToButton(activeButton());
+      return;
+    }
+    const nearest = buttons.reduce((best, button) => Math.abs(buttonCenter(button) - position) < Math.abs(buttonCenter(best) - position) ? button : best, buttons[0]);
+    moveToButton(nearest);
+    if (dragMoved) {
+      suppressClick = true;
+      switchView(nearest.dataset.view);
+      if (navigator.vibrate) navigator.vibrate(8);
+      setTimeout(() => { suppressClick = false; }, 300);
+    }
+  }
+
+  nav.addEventListener('pointerup', event => finishDrag(event));
+  nav.addEventListener('pointercancel', event => finishDrag(event, true));
+  document.addEventListener('hanzi:viewchange', () => {
+    syncActive();
+    moveToButton(activeButton());
+  });
+
+  function resetPosition() {
+    if (!mobileMedia.matches || dragging) return;
+    syncActive();
+    moveToButton(activeButton(), true);
+  }
+
+  if ('ResizeObserver' in window) new ResizeObserver(resetPosition).observe(nav);
+  else window.addEventListener('resize', resetPosition);
+  if (mobileMedia.addEventListener) mobileMedia.addEventListener('change', resetPosition);
+  else mobileMedia.addListener(resetPosition);
+  syncActive();
+  moveToButton(activeButton(), true);
+}
+
+setupLiquidNavigation();
