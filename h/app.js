@@ -343,10 +343,10 @@ function findSimilarity(word, candidate) {
   return shared * 4 + sharedParts * 1.4 + confusion * 2 + lengthScore + (word.type === candidate.type ? 0.35 : 0);
 }
 
-function mixedFindCandidates() {
+function mixedFindCandidates(allLessons = false) {
   const byHanzi = new Map();
   words.forEach(word => {
-    if (word.lesson <= state.lesson) byHanzi.set(word.hanzi, word);
+    if (allLessons || word.lesson <= state.lesson) byHanzi.set(word.hanzi, word);
   });
   return [...byHanzi.values()];
 }
@@ -379,16 +379,18 @@ function renderFindStart() {
   const difficult = difficultFindWords();
   if (!difficult.length && state.findScope === 'difficult') state.findScope = 'lesson';
   const mixedCount = mixedFindCandidates().length;
-  const sessionCount = state.findScope === 'mixed' ? Math.min(20, mixedCount) : state.findScope === 'difficult' ? difficult.length : activeWords.length;
-  $('#find-area').innerHTML = `<div class="find-start"><div class="find-start-demo" aria-hidden="true"><span>工作</span><span class="demo-missed">里</span><span>米饭</span><span>谁</span></div><span class="section-kicker">AQILLI DOSKA</span><h2>${sessionCount} ta hanzini toping</h2><p>Har safar kichik doska ochiladi. O‘xshash hanzilar diqqatingizni sinaydi, xato so‘z qisqa tanaffusdan keyin, takroriy xato esa tezroq qaytadi.</p><div class="find-start-options"><span class="find-option-label">SAVOL TURI</span><div class="find-mode-switch" role="group" aria-label="Savol turi"><button data-find-mode="guided" class="${state.findMode === 'guided' ? 'active' : ''}" aria-pressed="${state.findMode === 'guided'}"><strong>Pinyin + ma’no</strong><small>Yordam bilan topish</small></button><button data-find-mode="recall" class="${state.findMode === 'recall' ? 'active' : ''}" aria-pressed="${state.findMode === 'recall'}"><strong>Faqat ma’no</strong><small>Yoddan eslash</small></button></div><div class="find-scope-switch" role="group" aria-label="Mashq doirasi"><button data-find-scope="lesson" class="${state.findScope === 'lesson' ? 'active' : ''}" aria-pressed="${state.findScope === 'lesson'}">Butun dars · ${activeWords.length}</button><button data-find-scope="mixed" class="${state.findScope === 'mixed' ? 'active' : ''}" aria-pressed="${state.findScope === 'mixed'}">Aralash · 1–${state.lesson}</button>${difficult.length ? `<button data-find-scope="difficult" class="${state.findScope === 'difficult' ? 'active' : ''}" aria-pressed="${state.findScope === 'difficult'}">Qiyin so‘zlar · ${difficult.length}</button>` : ''}</div>${state.findScope === 'mixed' ? `<p class="find-scope-note">1–${state.lesson}-darslardan takrorlashga eng kerakli ${Math.min(20, mixedCount)} ta so‘z tanlanadi.</p>` : ''}</div><div class="quiz-meta"><span>6–8 ta belgi</span><span>Xatosiz +100 ball</span><span>Vaqt cheklanmagan</span></div><button class="primary-button" id="start-find">O‘yinni boshlash <span aria-hidden="true">→</span></button></div>`;
+  const allCount = mixedFindCandidates(true).length;
+  const sessionCount = ['mixed', 'all'].includes(state.findScope) ? Math.min(20, state.findScope === 'all' ? allCount : mixedCount) : state.findScope === 'difficult' ? difficult.length : activeWords.length;
+  const scopeNote = state.findScope === 'mixed' ? `1–${state.lesson}-darslardan takrorlashga eng kerakli ${Math.min(20, mixedCount)} ta so‘z tanlanadi.` : state.findScope === 'all' ? `Barcha 15 darsdagi ${words.length} ta yozuvdan 20 tasi tanlanadi.` : '';
+  $('#find-area').innerHTML = `<div class="find-start"><div class="find-start-demo" aria-hidden="true"><span>工作</span><span class="demo-missed">里</span><span>米饭</span><span>谁</span></div><span class="section-kicker">AQILLI DOSKA</span><h2>${sessionCount} ta hanzini toping</h2><p>Har safar kichik doska ochiladi. O‘xshash hanzilar diqqatingizni sinaydi, xato so‘z qisqa tanaffusdan keyin, takroriy xato esa tezroq qaytadi.</p><div class="find-start-options"><span class="find-option-label">SAVOL TURI</span><div class="find-mode-switch" role="group" aria-label="Savol turi"><button data-find-mode="guided" class="${state.findMode === 'guided' ? 'active' : ''}" aria-pressed="${state.findMode === 'guided'}"><strong>Pinyin + ma’no</strong><small>Yordam bilan topish</small></button><button data-find-mode="recall" class="${state.findMode === 'recall' ? 'active' : ''}" aria-pressed="${state.findMode === 'recall'}"><strong>Faqat ma’no</strong><small>Yoddan eslash</small></button></div><div class="find-scope-switch" role="group" aria-label="Mashq doirasi"><button data-find-scope="lesson" class="${state.findScope === 'lesson' ? 'active' : ''}" aria-pressed="${state.findScope === 'lesson'}">Butun dars · ${activeWords.length}</button><button data-find-scope="mixed" class="${state.findScope === 'mixed' ? 'active' : ''}" aria-pressed="${state.findScope === 'mixed'}">Aralash · 1–${state.lesson}</button><button data-find-scope="all" class="${state.findScope === 'all' ? 'active' : ''}" aria-pressed="${state.findScope === 'all'}">Barcha 15 dars</button>${difficult.length ? `<button data-find-scope="difficult" class="${state.findScope === 'difficult' ? 'active' : ''}" aria-pressed="${state.findScope === 'difficult'}">Qiyin so‘zlar · ${difficult.length}</button>` : ''}</div>${scopeNote ? `<p class="find-scope-note">${scopeNote}</p>` : ''}</div><div class="quiz-meta"><span>6–8 ta belgi</span><span>Xatosiz +100 ball</span><span>Vaqt cheklanmagan</span></div><button class="primary-button" id="start-find">O‘yinni boshlash <span aria-hidden="true">→</span></button></div>`;
 }
 
 function startFind(mode = state.findMode, scope = state.findScope, practicePool = null) {
   const hasPracticePool = Array.isArray(practicePool) && practicePool.length > 0;
   let candidates = activeWords;
   let queue;
-  if (scope === 'mixed') {
-    candidates = mixedFindCandidates();
+  if (scope === 'mixed' || scope === 'all') {
+    candidates = mixedFindCandidates(scope === 'all');
     queue = hasPracticePool ? weightedFindOrder(practicePool) : weightedFindOrder(candidates).slice(0, Math.min(20, candidates.length));
   } else {
     const pool = hasPracticePool ? practicePool : scope === 'difficult' ? difficultFindWords() : activeWords;
@@ -433,10 +435,11 @@ function renderFind() {
   }).join('');
   const feedbackClass = game.answered ? (game.lastCorrect ? 'correct' : 'wrong') : 'neutral';
   const showPinyin = game.mode === 'guided' || game.answered;
+  const promptLesson = ['mixed', 'all'].includes(game.scope) ? `${word.lesson}-DARS · ` : '';
   $('#find-area').innerHTML = `<div class="find-game">
     <div class="find-stats"><div><span>BALL</span><strong id="find-score">${game.score}</strong></div><div><span>SERIYA</span><strong id="find-streak">${game.streak}×</strong></div><div><span>ANIQLIK</span><strong id="find-accuracy">${accuracy}%</strong></div><div><span>TOPILDI</span><strong id="find-solved">${game.solved.size}/${game.total}</strong></div></div>
     <div class="progress-track find-progress" aria-label="Mashq jarayoni"><span id="find-progress-bar" style="width:${game.solved.size / game.total * 100}%"></span></div>
-    <div class="find-prompt" id="find-prompt" tabindex="-1"><div><span>${game.mode === 'guided' ? 'PINYIN VA MA’NO BO‘YICHA TOPING' : 'MA’NOSIDAN HANZINI ESLANG'}</span><h2 id="find-pinyin">${showPinyin ? word.pinyin : 'Qaysi hanzi?'}</h2><p>${escapeHTML(word.meaning)}</p></div><button class="icon-button" id="find-speak" aria-label="${word.hanzi} talaffuzini tinglash">${speakerIcon}</button></div>
+    <div class="find-prompt" id="find-prompt" tabindex="-1"><div><span>${promptLesson}${game.mode === 'guided' ? 'PINYIN VA MA’NO BO‘YICHA TOPING' : 'MA’NOSIDAN HANZINI ESLANG'}</span><h2 id="find-pinyin">${showPinyin ? word.pinyin : 'Qaysi hanzi?'}</h2><p>${escapeHTML(word.meaning)}</p></div><button class="icon-button" id="find-speak" aria-label="${word.hanzi} talaffuzini tinglash">${speakerIcon}</button></div>
     <div class="find-board" aria-label="Hanzi doskasi">${board}</div>
     <div class="find-feedback ${feedbackClass}" id="find-feedback" role="status" aria-live="polite" aria-atomic="true">${findFeedback(word)}</div>
     <div class="find-controls"><button class="secondary-button" id="restart-find">Qayta boshlash</button><button class="dont-know-button" id="find-unknown" ${game.answered ? 'disabled' : ''}>Bilmadim</button><button class="primary-button" id="next-find" ${game.answered ? '' : 'hidden'}>${game.solved.size === game.total ? 'Natijani ko‘rish' : 'Keyingi savol'} <span aria-hidden="true">→</span></button></div>
