@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hanzi-app-v4';
+const CACHE_NAME = 'hanzi-app-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -18,17 +18,38 @@ importScripts('./data.js');
 
 const STROKE_ASSETS = Object.keys(characters).map(char => `./strokes/${encodeURIComponent(char)}.json`);
 
+async function fetchWithTimeout(url, timeout = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    return await fetch(url, { signal: controller.signal, cache: 'no-cache' });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function cacheAsset(cache, url) {
+  let lastError;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetchWithTimeout(url);
+      if (!response.ok) throw new Error(`Offline fayl yuklanmadi: ${url} (${response.status})`);
+      await cache.put(url, response);
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(CORE_ASSETS);
+    for (const url of CORE_ASSETS) await cacheAsset(cache, url);
     for (let index = 0; index < STROKE_ASSETS.length; index += 20) {
       const batch = STROKE_ASSETS.slice(index, index + 20);
-      await Promise.all(batch.map(async url => {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`Offline fayl yuklanmadi: ${url}`);
-        await cache.put(url, response);
-      }));
+      await Promise.all(batch.map(url => cacheAsset(cache, url)));
     }
     await self.skipWaiting();
   })());
